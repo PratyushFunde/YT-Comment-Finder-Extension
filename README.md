@@ -1,73 +1,120 @@
-# React + TypeScript + Vite
+# YouTube Comment Scraper & Search Extension
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Chrome extension that allows you to **extract, stream, search, and analyze YouTube comments in real time** while browsing videos on YouTube.
 
-Currently, two official plugins are available:
+Built for developers, researchers, and users who want better insight into comment discussions on videos.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🚀 Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 📥 Live Comment Extraction
+- Automatically scrapes comments from YouTube videos
+- Streams comments as they load (not just initial page load)
+- Supports infinite scroll loading
 
-## Expanding the ESLint configuration
+### 🔎 Smart Search
+- Search comments using keywords
+- Filter comments containing query text
+- Prioritize relevant discussions
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 📊 Like-Based Sorting
+- Extracts like counts for comments
+- Converts shorthand (K, M) into numeric values
+- Enables ranking of most relevant comments
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### ⚡ Real-Time Scanning Controls
+- Start scanning comments
+- Pause scanning anytime
+- Resume scanning without losing progress
+- Stop scanning completely
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 🎯 Click-to-Navigate
+- Click a comment in the extension UI
+- Automatically scrolls to that exact comment on YouTube
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🧠 How It Works
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+The extension runs a **content script** on YouTube pages and:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Scrolls to the comment section
+2. Continuously loads new comments via infinite scroll
+3. Expands reply threads automatically
+4. Extracts structured comment data from DOM
+5. Sends batches of comments to the extension UI via messaging
+
+Works directly on:
+- :contentReference[oaicite:0]{index=0} watch pages
+
+---
+
+## 🏗️ Tech Stack
+
+- TypeScript
+- React (UI popup)
+- Zustand (state management)
+- Chrome Extension Manifest V3
+- DOM-based scraping logic
+
+---
+
+---
+
+## ⚙️ Permissions Used
+
+- `activeTab` – to interact with the current YouTube tab
+- `scripting` – to inject content scripts
+- `youtube.com/*` – to access video pages
+
+---
+
+## ▶️ How to Use
+
+1. Open a YouTube video
+2. Click the extension icon
+3. Press **Start Scan**
+4. Comments will start streaming in real time
+5. Use search bar to filter comments
+6. Click any comment to scroll to it on the page
+
+---
+
+## ⏯️ Controls
+
+- **Search** → Starts scraping + filtering comments
+- **Pause** → Temporarily stops scanning
+- **Resume** → Continues scanning from where it stopped
+- **Stop** → Ends scanning session
+
+---
+
+## 🔍 Example Use Cases
+
+- Find solutions to errors in comments
+- Extract most helpful replies
+- Analyze sentiment in video discussions
+- Search FAQs in comment sections
+- Track discussion trends on videos
+
+---
+
+## ⚠️ Notes
+
+- Works only on YouTube watch pages
+- Some comments may load dynamically based on scroll
+- Reply extraction depends on YouTube UI structure (may change over time)
+
+---
+
+## 🛠️ Future Improvements
+
+- Deep threaded reply tree visualization
+- Sentiment analysis of comments
+- AI-based summarization of discussions
+- Export comments to CSV/JSON
+- Real-time mutation observer streaming (no polling)
+
+---
+
